@@ -54,22 +54,22 @@ int main(void)
 	for (int i = 0; i < 256 * 256; i++) { land[i*3] = 0xE9; land[i*3+1] = 0xEF; land[i*3+2] = 0xF2; }
 
 	GpsNet g; memset(&g, 0, sizeof(g)); nmea_init(&g.fix);
-	strcpy(g.my_ip, "192.168.68.69"); strcpy(g.tcp_target, "127.0.0.1:11123"); g.tcp_state = TCP_CONNECTED;
+	strcpy(g.my_ip, "192.168.1.50"); strcpy(g.tcp_target, "127.0.0.1:11123"); g.tcp_state = TCP_CONNECTED;
 	g.web_port = 8080; strcpy(g.source, "TCP");
-	g.fix.valid = true; g.fix.lat = 8.98638; g.fix.lon = -79.50241; g.fix.sats = 9; g.fix.hdop = 0.9;
+	g.fix.valid = true; g.fix.lat = 40.41678; g.fix.lon = -3.70379; g.fix.sats = 9; g.fix.hdop = 0.9;
 	g.last_rx_ms = g.last_fix_ms = fake_now - 300;
 	Config cfg; memset(&cfg, 0, sizeof(cfg)); cfg.udp_port = 10110;
 	bool walking = false;
 
 	bottom_bg(); screen_home(&g, &walking, true, ""); save("home", bot_fb, 320);
 	walking = true; touch_now = false;
-	bottom_bg(); screen_home(&g, &walking, false, "Searching for \"multiplaza\"..."); save("home_walk_msg", bot_fb, 320);
+	bottom_bg(); screen_home(&g, &walking, false, "Searching for \"prado\"..."); save("home_walk_msg", bot_fb, 320);
 
 	Place pl[MAX_PLACES]; char *js = slurp("../fixtures/search_prado.json"); int n = nav_parse_search(js, pl, MAX_PLACES);
-	strcpy(pl[2].name, "Multiplaza Pacific"); strcpy(pl[2].detail, "Avenida Israel, Villa Lilla, San Francisco, Panama"); pl[2].lat = 8.986; pl[2].lon = -79.51;
-	strcpy(pl[3].name, "Multiplaza Mall Parking"); strcpy(pl[3].detail, "Calle 77 Este, San Francisco, Panama"); pl[3].lat = 8.987; pl[3].lon = -79.505;
+	strcpy(pl[2].name, "Plaza Mayor"); strcpy(pl[2].detail, "Calle Mayor, Centro, Madrid, Espana"); pl[2].lat = 40.4155; pl[2].lon = -3.7074;
+	strcpy(pl[3].name, "Puerta del Sol"); strcpy(pl[3].detail, "Centro, Madrid, Espana"); pl[3].lat = 40.4169; pl[3].lon = -3.7035;
 	n = 4; int sel = 1; walking = false;
-	bottom_bg(); screen_results(pl, n, &sel, &walking, "multiplaza", "", false); save("results", bot_fb, 320);
+	bottom_bg(); screen_results(pl, n, &sel, &walking, "prado", "", false); save("results", bot_fb, 320);
 	bottom_bg(); screen_results(pl, 0, &sel, &walking, "xyzzy", "", false); save("results_none", bot_fb, 320);
 
 	Route r; char err[64]; js = slurp("../fixtures/route_foot_madrid.json");
@@ -82,7 +82,7 @@ int main(void)
 	bottom_bg(); screen_nav(&g, &r, &p, &dest, &walking, true, false, ""); save("nav2", bot_fb, 320);
 	nav_progress(&r, 40.413885, -3.691771, &p);
 	bottom_bg(); screen_nav(&g, &r, &p, &dest, &walking, true, false, ""); save("nav_arrived", bot_fb, 320);
-	bottom_bg(); screen_info(&g, &cfg, 16, 8.98638, -79.50241); save("info", bot_fb, 320);
+	bottom_bg(); screen_info(&g, &cfg, 16, 40.41678, -3.70379); save("info", bot_fb, 320);
 
 	/* top screen with route */
 	use_screen(GFX_TOP);

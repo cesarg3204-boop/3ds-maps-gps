@@ -198,17 +198,17 @@ int main(void)
 
 	/* phone browser POST body */
 	nmea_init(&f);
-	CHECK(web_gps_parse(&f, "8.98340,-79.51990,12.5,1.5,270,15"));
+	CHECK(web_gps_parse(&f, "40.41680,-3.70380,12.5,1.5,270,15"));
 	CHECK(f.valid);
-	NEAR(f.lat, 8.9834, 1e-9);
-	NEAR(f.lon, -79.5199, 1e-9);
+	NEAR(f.lat, 40.4168, 1e-9);
+	NEAR(f.lon, -3.7038, 1e-9);
 	NEAR(f.speed_kmh, 5.4, 1e-9);
 	NEAR(f.course_deg, 270, 1e-9);
 	NEAR(f.altitude_m, 15, 1e-9);
 	nmea_init(&f);
-	CHECK(web_gps_parse(&f, "8.9834,-79.5199,30,,,"));   /* speed/heading/alt unknown */
+	CHECK(web_gps_parse(&f, "40.4168,-3.7038,30,,,"));   /* speed/heading/alt unknown */
 	CHECK(f.valid && f.course_deg < 0 && f.speed_kmh == 0);
-	CHECK(!web_gps_parse(&f, ",-79.5,10,,,"));
+	CHECK(!web_gps_parse(&f, ",-3.7,10,,,"));
 	CHECK(!web_gps_parse(&f, "95,10,10,,,"));
 	CHECK(!web_gps_parse(&f, "abc"));
 
